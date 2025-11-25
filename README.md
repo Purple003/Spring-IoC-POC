@@ -10,13 +10,53 @@ Projet de démonstration des concepts Jakarta EE incluant :
 - Servlets et JSP
 - Gestion des beans
 
+##  Fonctionnalités
+
+Plusieurs implémentations de l’interface IDao
+
+DaoImpl
+
+DaoImpl2
+
+DaoFile
+
+DaoApi
+
+Sélection automatique du DAO sans modifier le code Java, uniquement via :
+-dao.target=dao
+Configuration centralisée dans PropertyDrivenConfig
+Exemple typique d’injection de dépendance + IoC + configuration pilotée par propriétés.
+
 ## Structure du projet
 
-```
-TP3-JakartaJEE-main/
-├── ioc-poc/          # Proof of Concept pour l'IoC
-└── README.md         # Ce fichier
-```
+
+| Dossier | Contenu |
+|---------|---------|
+| `dao/` | `IDao.java`, `DaoImpl.java`, `DaoImpl2.java`, `DaoFile.java`, `DaoApi.java` |
+| `metier/` | `IMetier.java`, `MetierImpl.java` |
+| `config/` | `PropertyDrivenConfig.java` |
+
+
+
+##  Configuration
+ Choisir l’implémentation du DAO
+
+Dans le fichier application.properties, définir :
+
+dao.target=dao
+
+| Valeur  | Implémentation utilisée |
+| ------- | ----------------------- |
+| dao     | `DaoImpl`               |
+| dao2    | `DaoImpl2`              |
+| daoFile | `DaoFile`               |
+| daoApi  | `DaoApi`                |
+
+##  Exécution du projet
+
+Lancer simplement :
+mvn spring-boot:run
+
 
 ## Prérequis
 
@@ -24,21 +64,9 @@ TP3-JakartaJEE-main/
 - Maven 3.6+
 - Un serveur d'application Jakarta EE (Tomcat, WildFly, etc.)
 
-## Installation
 
-```bash
-# Cloner le projet
-git clone <votre-url-git>
 
-# Compiler le projet
-cd ioc-poc
-mvn clean install
-```
-
-## Utilisation
-
-Instructions à venir...
 
 ## Auteur
 
-Votre nom - TP3 Jakarta EE
+Arroche Aya
